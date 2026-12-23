@@ -3,7 +3,7 @@
   <id>io.filen.Filen</id>
   
   <name>Filen</name>
-  <summary>Zero knowledge end-to-end encrypted cloud storage, redefined.</summary>
+  <summary>End-to-end encrypted cloud storage</summary>
   
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>AGPL-3.0-or-later</project_license>
@@ -14,13 +14,17 @@
     <control>touch</control>
   </supports>
   
+  <developer id="io.filen">
+    <name>Filen</name>
+  </developer>
   <description>
-    <p>
-      Filen is a cloud storage platform that offers end-to-end encryption, transparency, and full functionality. You can access, sync, share, and collaborate on your files securely and easily with Filen&apos;s web, desktop, mobile, and CLI apps.
-    </p>
+    <p>Filen stores your files in the cloud with end-to-end encryption. Access, sync and share them from your computer, your phone or the web.</p>
+    <p>This is an unofficial community build.</p>
   </description>
   
   <launchable type="desktop-id">io.filen.Filen.desktop</launchable>
+  <url type="homepage">https://filen.io</url>
+  <url type="bugtracker">https://github.com/0cwa/flatpaks/issues</url>
   <screenshots>
     <screenshot type="default">
       <image>https://filen.io/index_hero.png</image>
@@ -32,4 +36,5 @@
       <image>https://filen.io/web_notes.png</image>
     </screenshot>
   </screenshots>
+  <content_rating type="oars-1.1"/>
 </component>
