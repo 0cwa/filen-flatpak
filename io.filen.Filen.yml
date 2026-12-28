@@ -45,6 +45,12 @@ modules:
       - install -Dm755 startfilen /app/bin/startfilen
       - install -D io.filen.Filen.metainfo.xml -t /app/share/metainfo/
       - mv squashfs-root /app/bin/filen
+      - |
+        binary=/app/bin/filen/Filen
+        if [ ! -f "$binary" ] || [ ! -x "$binary" ]; then
+          echo "startfilen requires an executable file at $binary. Check the AppImage layout and permissions." >&2
+          exit 1
+        fi
 
     sources:
       - type: file
