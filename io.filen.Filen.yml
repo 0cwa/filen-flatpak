@@ -39,12 +39,18 @@ modules:
       - |
         for icon in 16 24 32 48 64 128 256 512; do
           install -D squashfs-root/usr/share/icons/hicolor/${icon}x${icon}/apps/Filen.png \
-              /app/share/icons/hicolor/${icon}x${icon}/apps/io.filen.Filen.png
+              /app/share/icons/hicolor/${icon}x${icon}/apps/io.filen.Filen.png || exit 1
         done
       - install -D squashfs-root/Filen.desktop /app/share/applications/io.filen.Filen.desktop
       - install -Dm755 startfilen /app/bin/startfilen
       - install -D io.filen.Filen.metainfo.xml -t /app/share/metainfo/
       - mv squashfs-root /app/bin/filen
+      - |
+        binary=/app/bin/filen/Filen
+        if [ ! -f "$binary" ] || [ ! -x "$binary" ]; then
+          echo "startfilen requires an executable file at $binary. Check the AppImage layout and permissions." >&2
+          exit 1
+        fi
 
     sources:
       - type: file
